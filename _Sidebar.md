@@ -3,4 +3,5 @@
 - [[GUI panes]]
   - [[Analysis pane]]
     - [[Input/output panel]]
+    - [[Data segmentation panel]]
   - [[Multiple Data Files Per Subject Packaging Pane]]

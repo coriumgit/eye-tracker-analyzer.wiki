@@ -6,7 +6,7 @@ EyeTrackerAnalyzer consists of 4 GUI (graphical user interface) pages. The first
 2. [[Multiple Data Files Per Subject Packaging Pane]] - Enables to aggregate multiple eye tracker data files (.EDF files) into a single .ETA file.
 ![image](https://user-images.githubusercontent.com/96313463/236443666-40139998-85c3-4d06-8483-53dcdfedfdd7.png)
 
-3. Single Data Files Per Subject Packaging Pane - Enables to read a folder containing eye tracking data files (.EDF file) and generate a single .ETA per file read.
+3. [[Single Data File Per Subject Packaging Pane]] - Enables to read a folder containing eye tracking data files (.EDF file) and generate a single .ETA per file read.
 ![image](https://user-images.githubusercontent.com/96313463/236443935-a8b6fd9d-64f6-42dd-9652-3ccc0b3522a3.png)
 
 4. Raw Eye Tracking Data Extraction Pane - Converts the raw eye tracking data from an .EDF file or a .ETA file into a MATLAB structure stored in a .mat file.

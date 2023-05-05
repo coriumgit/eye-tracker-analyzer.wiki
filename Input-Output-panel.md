@@ -1,7 +1,7 @@
 The upper section of the [[analysis pane]] allows the user to specify the input .ETA file(s) and the output directory for the results.
 
 ### Subject .ETAs
-In this section, one specifies the .ETA file(s) on which the chosen analysis should be run. *Notice that only .ETA files can be loaded*. To convert .EDF file(s) to .ETA file(s), please consult the [[Multiple Data Files Per Subject Packaging Pane]] or [[Single Data Files Per Subject Packaging Pane]].
+In this section, one specifies the .ETA file(s) on which the chosen analysis should be run. *Notice that only .ETA files can be loaded*. To convert .EDF file(s) to .ETA file(s), please consult the [[Multiple Data Files Per Subject Packaging Pane]] or [[Single Data File Per Subject Packaging Pane]].
 - To add a file or files to the panel, press the folder icon to the left of the panel. Multiple files can be added at once.
 ![image](https://user-images.githubusercontent.com/96313463/236445778-ee64886c-520a-484e-b593-099615cf46e9.png)
 - To remove a file from the list, select the file or files you wish to remove and press on the red X icon to the left of the panel. Multiple files can be selected by holding the shift or ctrl buttons while clicking on the files.

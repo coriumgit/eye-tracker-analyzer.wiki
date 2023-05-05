@@ -6,3 +6,4 @@
     - [[Data segmentation panel]]
     - [[Analysis buttons]]
   - [[Multiple Data Files Per Subject Packaging Pane]]
+  - [[Single Data File Per Subject Packaging Pane]]

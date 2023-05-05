@@ -1,4 +1,4 @@
-The upper section of the [analysis pane] allows the user to specify the input .ETA file(s) and the output directory for the results.
+The upper section of the [[analysis pane]] allows the user to specify the input .ETA file(s) and the output directory for the results.
 
 ### Subject .ETAs
 In this section, one specifies the .ETA file(s) on which the chosen analysis should be run. *Notice that only .ETA files can be loaded*. To convert .EDF file(s) to .ETA file(s), please consult the [[Multiple Data Files Per Subject Packaging Pane]] or [[Single Data Files Per Subject Packaging Pane]].

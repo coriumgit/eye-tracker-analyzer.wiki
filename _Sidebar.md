@@ -1,5 +1,4 @@
 [[Overview]]
 - [[Workflow]]
 - [[GUI panes]]
-
--- [[Analysis pane]]
+  - [[Analysis pane]]

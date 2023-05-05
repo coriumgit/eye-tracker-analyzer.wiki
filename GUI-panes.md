@@ -1,5 +1,9 @@
 EyeTrackerAnalyzer consists of 4 GUI (graphical user interface) pages. The first and main page is used to initiate the analysis. The rest of the pages are used in order to produce the native .ETA file the toolbox uses from EDF files, and to convert between .ETA or .EDF file formats to .mat format. Please visit the individual pages for further information.
 
+The different pages can be navigated within the GUI via the Action drop-down menu at the upper-left corner.
+
+![image](https://user-images.githubusercontent.com/96313463/236497829-c0ab440b-cf72-42b6-b430-b2d52a3a1813.png)
+
 1. [[Analysis Pane]] - The main page, through which ETA files are loaded and segmented, and further analysis is performed.
 ![image](https://user-images.githubusercontent.com/96313463/236443436-dda99fdd-7e21-4540-b0e1-bfbec0532aa6.png)
 

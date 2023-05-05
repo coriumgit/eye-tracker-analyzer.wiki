@@ -4,4 +4,5 @@
   - [[Analysis pane]]
     - [[Input/output panel]]
     - [[Data segmentation panel]]
+    - [[Analysis buttons]]
   - [[Multiple Data Files Per Subject Packaging Pane]]

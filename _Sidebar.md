@@ -2,3 +2,4 @@
 - [[Workflow]]
 - [[GUI panes]]
   - [[Analysis pane]]
+    - [[Input/output panel]]

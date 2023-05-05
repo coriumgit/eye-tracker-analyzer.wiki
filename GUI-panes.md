@@ -13,5 +13,5 @@ The different pages can be navigated within the GUI via the Action drop-down men
 3. [[Single Data File Per Subject Packaging Pane]] - Enables to read a folder containing eye tracking data files (.EDF file) and generate a single .ETA per file read.
 ![image](https://user-images.githubusercontent.com/96313463/236443935-a8b6fd9d-64f6-42dd-9652-3ccc0b3522a3.png)
 
-4. [[Extract Eye Data As .MAT Panel]] - Converts the raw eye tracking data from an .EDF file or a .ETA file into a MATLAB structure stored in a .mat file.
+4. [[Extract Eye Data As .MAT Pane]] - Converts the raw eye tracking data from an .EDF file or a .ETA file into a MATLAB structure stored in a .mat file.
 ![image](https://user-images.githubusercontent.com/96313463/236444375-168abfed-0cea-438b-ab3c-17b400780400.png)

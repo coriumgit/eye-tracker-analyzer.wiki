@@ -7,4 +7,4 @@
     - [[Analysis buttons]]
   - [[Multiple Data Files Per Subject Packaging Pane]]
   - [[Single Data File Per Subject Packaging Pane]]
-  - [[Extract Eye Data As .MAT Panel]]
+  - [[Extract Eye Data As .MAT Pane]]

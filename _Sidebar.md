@@ -1,2 +1,3 @@
 [[Overview]]
 - [[Workflow]]
+- [[GUI panes]]

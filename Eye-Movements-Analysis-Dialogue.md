@@ -3,7 +3,7 @@ Pressing Analyze Movements on the [[analysis buttons]] of the [[analysis pane]] 
 - Analysis options
 - Other options
 - Save & load parameters buttons
-- [Start and cancel analysis buttons](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#start-and-cancel-analysis-buttons)
+- [Start and cancel analysis buttons](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#start-and-cancel-analysis-buttons)
 
 ### Analysis options
 The leftmost column contains several tick boxes that control which analysis will be performed, and which output will be generated.

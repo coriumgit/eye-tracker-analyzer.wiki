@@ -2,6 +2,6 @@ The Data Inspector is a tool that enables the user [performing eye movement anal
 
 In order to run a data inspection, tick the 'Perform Data Inspection' checkbox in the [eye movement analysis dialogue](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#other-options).
 
-The Data Inspector consists of 2 data panels and a control panel.
+The Data Inspector consists of two data panels and a control panel.
 
 ![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/f711739c-aed3-424b-9b0b-1a8b0eee77eb)

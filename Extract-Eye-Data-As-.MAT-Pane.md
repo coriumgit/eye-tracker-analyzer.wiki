@@ -1,4 +1,4 @@
-This GUI page allows the user to generate a MATLAB structure containing the raw eye tracking data from an .EDF or an .ETA file and to store it in a .mat file. This function can be useful to parse and explore a given file, particularly when debugging.
+This GUI page allows the user to generate a MATLAB structure containing the raw eye-tracking data from an .EDF or an .ETA file (see [[ETA files]]) and to store it in a .mat file. This function can be useful to parse and explore a given file, particularly when debugging.
 
 The GUI page consists of two loading panels - one for extracting the .mat file from an .ETA file (upper panel), and one for extracting the .mat file from an .EDF file (lower panel).
 

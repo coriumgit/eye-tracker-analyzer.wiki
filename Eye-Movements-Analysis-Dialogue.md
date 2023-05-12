@@ -37,7 +37,7 @@ The rightmost column contains additional options related to pre-processing and e
   - *Pupil-Based* - Performs blin detection based on pupil velocity. This algorithm allows detecting the onset and offset of the blink before the pupil is fully occluded, thus removing the blink artefact without needing to use blink delta. See [Hershman et al. (2018)](https://doi.org/10.3758/s13428-017-1008-1).
   - *Eye Tracker + Pupil-Based* - combines the two algorithms, such that a sample is removed if it is included within a blink detected by either algorithm.
 - *Blink Delta (ms)* - the duration (in ms) to remove before blink onset and after blink offset. The blink delta is necessary in order to remove the blink artefacts, which induce a change in the pupil's velocity that can be erroneously flagged as a saccadic movement by the detection algorithm.
-- *Perform Data Inspection* - Checking this tick box will open the data inspection GUI after pre-processing and saccade detection are complete.
+- *Perform Data Inspection* - Checking this tick box will open the [[Data Inspector]] GUI after pre-processing and saccade detection are complete.
   - *Data Inspection Display Range [std from mean]* - The default range (in standard deviations of visual degrees from the mean) to set the horizontal and vertical components of the data inspection GUI. Setting a constant range allows different trials and participants to be comparable. Since this range may not fit every trial and participant, it can be overridden within the data inspection GUI.
 
 ![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/ad4bfe80-485c-44cc-b222-6aaca77d9419)

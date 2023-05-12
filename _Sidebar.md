@@ -9,3 +9,4 @@
   - [[Multiple Data Files Per Subject Packaging Pane]]
   - [[Single Data File Per Subject Packaging Pane]]
   - [[Extract Eye Data As .MAT Pane]]
+  - [[Eye Movements Analysis Dialogue]]

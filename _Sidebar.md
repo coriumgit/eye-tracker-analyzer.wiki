@@ -11,3 +11,4 @@
   - [[Extract Eye Data As .MAT Pane]]
   - [[Eye Movements Analysis Dialogue]]
   - [[Data Inspector]]
+    - [[Data panels]]

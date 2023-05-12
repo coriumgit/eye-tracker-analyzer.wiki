@@ -3,7 +3,7 @@ Pressing Analyze Movements on the [[analysis buttons]] of the [[analysis pane]] 
 - Analysis options
 - Other options
 - Save & load parameters buttons
-- Start and cancel analysis buttons
+- [Start and cancel analysis buttons](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#start-and-cancel-analysis-buttons)
 
 ### Analysis options
 The leftmost column contains several tick boxes that control which analysis will be performed, and which output will be generated.
@@ -39,6 +39,7 @@ The rightmost column contains additional options related to pre-processing and e
 - *Blink Delta (ms)* - the duration (in ms) to remove before blink onset and after blink offset. The blink delta is necessary in order to remove the blink artefacts, which induce a change in the pupil's velocity that can be erroneously flagged as a saccadic movement by the detection algorithm.
 - *Perform Data Inspection* - Checking this tick box will open the data inspection GUI after pre-processing and saccade detection are complete.
   - *Data Inspection Display Range [std from mean]* - The default range (in standard deviations of visual degrees from the mean) to set the horizontal and vertical components of the data inspection GUI. Setting a constant range allows different trials and participants to be comparable. Since this range may not fit every trial and participant, it can be overridden within the data inspection GUI.
+
 ![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/ad4bfe80-485c-44cc-b222-6aaca77d9419)
 
 ### Save & load parameters buttons

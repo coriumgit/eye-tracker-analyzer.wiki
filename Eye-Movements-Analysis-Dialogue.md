@@ -1,8 +1,8 @@
 Pressing Analyze Movements on the [[analysis buttons]] of the [[analysis pane]] will open a pop-up window in which the analysis parameters and options can be inserted. This window can be broken down into the following parts:
-- Analysis parameters panel
-- Analysis options
-- Other options
-- Save & load parameters buttons
+- [Analysis options](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#analysis-options)
+- [Analysis parameters panel](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#Analysis-parameters-panel)
+- [Other options](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#other-options)
+- [Save & load parameters buttons](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#save--load-parameters-buttons)
 - [Start and cancel analysis buttons](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#start-and-cancel-analysis-buttons)
 
 ### Analysis options

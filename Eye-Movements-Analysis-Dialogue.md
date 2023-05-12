@@ -43,7 +43,7 @@ The rightmost column contains additional options related to pre-processing and e
 ![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/ad4bfe80-485c-44cc-b222-6aaca77d9419)
 
 ### Save & load parameters buttons
-Saves or loads the detection parameters and options, along with the trigger and segmentation parameters, into an analysis parameter file (.ap file), which is independent of any .ETA files are currently loaded.
+Saves or loads the detection parameters and options, along with the trigger and segmentation parameters from the [[data segmentation panel]], into an analysis parameter file (.ap file), which is independent of any .ETA files are currently loaded.
 - *Save Parameters* - Saves the current parameters into a new .ap file.
 - *Load Parameters* - Loads parameters from a previously saved .ap file.
 

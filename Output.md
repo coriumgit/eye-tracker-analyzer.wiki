@@ -26,7 +26,7 @@ At the root output folder, the toolbox will generate a MATLAB struct that contai
 ![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/36d62f05-2bce-49a8-83fb-6ce6620be81e)
 
 The structure of the analysis struct is as follows:
-* eye_movement_data [struct] - A struct organized by subject (.ETA files) that includes the following:
+* eye_movement_data [struct] - A structure summarizing all subject-level analyzed eye-movement data. Organized by subject (.ETA filename) and includes the following:
   * saccades [struct] - Stores saccade-related data. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
     * number_of_saccades [vector] - A 1 x _T_ vector that stores the number of saccades detected for each trial _t_. NaN denotes rejected trial.
     * durations [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade durations [ms, defined onset to offset] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected or rejected trial.
@@ -34,7 +34,7 @@ The structure of the analysis struct is as follows:
     * directions [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade directions [radians] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
     * directions [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade onsets [samples relative to first sample] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
     * velocities [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ max saccade velocity [visual degrees/ms] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
-    * logical_onsetes_mat [logical matrix] - A _T_ x _S_ logical matrix in which in element indicates whether a saccade was detected (1) or not (0) for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+    * logical_onsetes_mat [logical matrix] - A _T_ x _S_ logical matrix in which each element indicates whether a saccade was detected (1) or not (0) for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
   * eyeballing_stats [struct] - Stores information related to manual changes done during data inspection. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
     * accepted_saccades_nr [vector] - A 1 x _T_ vector that stores the number of saccades accepted (unaltered) for each trial _t_. NaN denotes rejected trial.
     * rejected_saccades_nr [vector] - A 1 x _T_ vector that stores the number of saccades rejected for each trial _t_. NaN denotes rejected trial.
@@ -47,8 +47,18 @@ The structure of the analysis struct is as follows:
     * coordinates_right [cell array]- A 1 x _T_ cell array in which each cell contains an _N<sub>t</sub>_ 2 coordinates [pixels] on the X (1st column) and Y (second column) axes for the right eye for fixations 1 to _n_ in trial _t_. NaN denotes rejected trial.
     * durations [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ fixation durations [samples, defined from saccade or blink offset or segment start to next onset or segment end] detected for fixations 1 to _n_ in trial _t_. NaN denotes rejected trial.
   * raw_data - Stores raw gaze data. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
-    * vergence (struct)
+    * vergence (struct) - A structure containing data about intra-ocular distance of the eyes. Comprises of two variables:
+      * x [matrix] -  A _T_ x _S_ matrix in which each element shows the distance between the eyes (right minus left, in visual degrees) on the x-axis for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
     * non_nan_times (logical array)
-    * right_eye (struct)
-    * left_eye (struct)
-  * detection
+      * y [matrix] -  A _T_ x _S_ matrix in which each element shows the distance between the eyes (right minus left, in visual degrees) on the y-axis for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+    * non_nan_times (logical array) - A _T_ x _S_ logical array in which each element shows whether the current sample is NaN (1) or not (0), for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value and is usually the result of NaNs appended to the matrix when longer trials are added to it.
+    * right_eye (struct) - A structure containing raw gaze data of the right eye. Comprises of two variables:
+      * x [matrix] -  A _T_ x _S_ matrix in which each element shows the horizontal gaze position [pixels] of the right eye for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+      * y [matrix] -  A _T_ x _S_ matrix in which each element shows the vertical gaze position [pixels] of the right eye for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+    * left_eye (struct) - A structure containing raw gaze data of the left eye. Comprises of two variables:
+      * x [matrix] -  A _T_ x _S_ matrix in which each element shows the horizontal gaze position [pixels] of the left eye for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+      * y [matrix] -  A _T_ x _S_ matrix in which each element shows the vertical gaze position [pixels] of the left eye for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+  * detection - Stores detection quality information. Only created when choosing to generate main sequence plots. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
+    * main_sequence_r [variable] - the log-log Pearson correlation between the current condition's saccade amplitudes and velocities. NaN indicates there were too few (<=2) saccades detected to calculate the Pearson correlation.
+    * main_sequence_p [variable] - the _p_ value corresponding with the given Pearson correlation, given _n-2_ degrees-of-freedom with _n_ defined as the number of saccades detected. NaN indicates there were too few (<=2) saccades detected to calculate the Pearson correlation.
+* parameters [struct] - a structure summarizing all 

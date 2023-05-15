@@ -1,0 +1,54 @@
+The analyzer will produce the following outputs within the [output folder](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Input-Output-panel#analysis-output-folder) selected in the analysis pane.
+- [Grouped graphs folder](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#grouped-graphs-folder)
+- [Individual subject folder(s)](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#individual-subject-folders)
+- [An error log](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#error-log)
+- [MATLAB analysis struct(s)](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#matlab-analysis-struct)
+
+### Grouped graphs folder
+If ['Generate Group Graphs'](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#analysis-options) was selected within the eye movements analysis dialogue, a folder will be created which will contain all group-level plots, according to the analyses selected. Only relevant when two or more .ETA files are loaded.
+
+![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/cd710522-cea2-4314-beeb-a168a857f567)
+
+### Individual subject folder(s)
+If ['Generate Single Graphs'](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#analysis-options) was selected within the eye movements analysis dialogue, a folder will be created for each .ETA file loaded, numbered in the order of the loaded files, which will contain single-subject level plots, according to the analyses selected. 
+If ['Create Individual Analysis Structs'](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Input-Output-panel#analysis-output-folder) option was selected in the analysis pane, a [MATLAB analysis struct](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#matlab-analysis-struct) will also be created under each folder. 
+
+![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/0bd0b68b-9d04-467d-9dcc-3cba0aba1275)
+
+### Error log
+At the root output folder, the toolbox will generate a .txt file containing errors that were produced during the analysis.
+
+![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/15681465-007b-47a2-a71b-bc66f53990db)
+
+### MATLAB analysis struct(s)
+At the root output folder, the toolbox will generate a MATLAB struct that contains all analysis parameters, data inspection manual changes, raw eye positions, and extracted saccade measurements. When a single .ETA file is loaded, the struct will include only that participant's analysis results. When multiple .ETA files are loaded and the ['Create Individual Analysis Structs'](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Input-Output-panel#analysis-output-folder) option is not selected, the struct will aggregate the output of all participants. If selected, the struct will only include the group-level parameters and statistics, while the individual-level output will be created and saved in a struct under each [individual's folder](https://github.com/coriumgit/eye-tracker-analyzer/wiki/_new#individual-subject-folders).
+
+![image](https://github.com/coriumgit/eye-tracker-analyzer/assets/96313463/36d62f05-2bce-49a8-83fb-6ce6620be81e)
+
+The structure of the analysis struct is as follows:
+* eye_movement_data [struct] - A struct organized by subject (.ETA files) that includes the following:
+  * saccades [struct] - Stores saccade-related data. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
+    * number_of_saccades [vector] - A 1 x _T_ vector that stores the number of saccades detected for each trial _t_. NaN denotes rejected trial.
+    * durations [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade durations [ms, defined onset to offset] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected or rejected trial.
+    * amplitudes [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade amplitudes [visual degrees] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
+    * directions [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade directions [radians] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
+    * directions [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ saccade onsets [samples relative to first sample] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
+    * velocities [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ max saccade velocity [visual degrees/ms] detected for saccades 1 to _n_ in trial _t_. Empty cell denotes no saccades detected, NaN denotes rejected trial.
+    * logical_onsetes_mat [logical matrix] - A _T_ x _S_ logical matrix in which in element indicates whether a saccade was detected (1) or not (0) for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
+  * eyeballing_stats [struct] - Stores information related to manual changes done during data inspection. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
+    * accepted_saccades_nr [vector] - A 1 x _T_ vector that stores the number of saccades accepted (unaltered) for each trial _t_. NaN denotes rejected trial.
+    * rejected_saccades_nr [vector] - A 1 x _T_ vector that stores the number of saccades rejected for each trial _t_. NaN denotes rejected trial.
+    * user_generated_saccades_nr [vector] - A 1 x _T_ vector that stores the number of saccades manually generated for each trial _t_. NaN denotes rejected trial.
+    * blinked_out_saccades_nr [vector] - A 1 x _T_ vector that stores the number of saccades rejected via manual dropped-out segments each trial _t_. NaN denotes rejected trial.
+    * was_trial_rejected [logical array] - A 1 x _T_ logical array that indicates whether a trial was manually rejected (1) or not (0). 
+  * fixations [struct] - Stores fixation-related data. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
+    * onsets [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ fixation onsets [samples, starting segment's first sample] detected for fixations 1 to _n_ in trial _t_. NaN denotes rejected trial.
+    * coordinates_left [cell array] - A 1 x _T_ cell array in which each cell contains an _N<sub>t</sub>_ 2 coordinates [pixels] on the X (1st column) and Y (second column) axes for the left eye for fixations 1 to _n_ in trial _t_. NaN denotes rejected trial.
+    * coordinates_right [cell array]- A 1 x _T_ cell array in which each cell contains an _N<sub>t</sub>_ 2 coordinates [pixels] on the X (1st column) and Y (second column) axes for the right eye for fixations 1 to _n_ in trial _t_. NaN denotes rejected trial.
+    * durations [cell array] - A 1 x _T_ cell array in which each cell contains a 1 x _N<sub>t</sub>_ fixation durations [samples, defined from saccade or blink offset or segment start to next onset or segment end] detected for fixations 1 to _n_ in trial _t_. NaN denotes rejected trial.
+  * raw_data - Stores raw gaze data. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
+    * vergence (struct)
+    * non_nan_times (logical array)
+    * right_eye (struct)
+    * left_eye (struct)
+  * detection

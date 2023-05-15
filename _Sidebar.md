@@ -12,3 +12,4 @@
   - [[Eye Movements Analysis Dialogue]]
   - [[Data Inspector]]
     - [[Data panels]]
+    - [[Control panel]]

@@ -59,6 +59,21 @@ The structure of the analysis struct is as follows:
       * x [matrix] -  A _T_ x _S_ matrix in which each element shows the horizontal gaze position [pixels] of the left eye for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
       * y [matrix] -  A _T_ x _S_ matrix in which each element shows the vertical gaze position [pixels] of the left eye for samples 1 to _s<sub>t</sub>_ (columns) for trials 1 to _t_ (rows). NaN indicates a missing value. As this matrix is created trial-wise, it is possible NaN will be appended to the end of the row if a longer segment is added to the matrix during analysis.
   * detection - Stores detection quality information. Only created when choosing to generate main sequence plots. Has a field for each condition (trigger) name detected, which comprises a struct that is organized as follows:
-    * main_sequence_r [variable] - the log-log Pearson correlation between the current condition's saccade amplitudes and velocities. NaN indicates there were too few (<=2) saccades detected to calculate the Pearson correlation.
-    * main_sequence_p [variable] - the _p_ value corresponding with the given Pearson correlation, given _n-2_ degrees-of-freedom with _n_ defined as the number of saccades detected. NaN indicates there were too few (<=2) saccades detected to calculate the Pearson correlation.
-* parameters [struct] - a structure summarizing all 
+    * main_sequence_r [variable] - The log-log Pearson correlation between the current condition's saccade amplitudes and velocities. NaN indicates there were too few (<=2) saccades detected to calculate the Pearson correlation.
+    * main_sequence_p [variable] - The _p_ value corresponding with the given Pearson correlation, given _n-2_ degrees-of-freedom with _n_ defined as the number of saccades detected. NaN indicates there were too few (<=2) saccades detected to calculate the Pearson correlation.
+* parameters [struct] - A structure aggregating all the analysis parameters and options. Contains the following structures:
+  * saccade_analysis_parameters [structure] - Contains all saccade detection parameters selected within the [analysis parameters panel](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#analysis-parameters-panel). Contains the following variables:
+    * amp_lim (variable) - The defined saccade amplitude upper limit [visual degree].
+    * amp_lim_low (variable) - The defined saccade amplitude lower limit [visual degree].
+    * vel_vec_type (variable) - The algorithm used to convert gaze data to velocity. Currently hidden from the user and set by default to 1, indicating sample-by-sample velocity conversion (i.e., no running average).
+    * detection (string) - The Detection parameter chosen from the [other options](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#other-options). Could be either 'Binocular', 'Monocular (L)' or 'Monocular (R)'. Notice that this parameter saves the detection option picked by the user, which might differ from the detection done in practice (i.e. when selection is no viable in the data).
+    * vel_threshold (variable) - The defined velocity threshold [visual degrees / ms].
+    * saccade_dur_min (variable) - The defined minimum time between saccades [ms].
+    * frequency_max (variable) - The defined minimum duration for a saccade [ms].
+    * do_filter (logical) - Whether lowpass filtering was performed (1) or not (0). Set to 1 by default.
+    * filter_bandpass (variable) - the defined lowpass filter cutoff frequency [Hz].
+  * graph_parameters (struct) - Contains all parameters related to graph generation. Consists of the following variable:
+    * smoothing_window_len (variable) - The smoothing window length for saccade rate [ms] defined in the [analysis options](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#analysis-options).
+  * blink_analysis_parameters - Contains all parameters related to the blink detection algorithm defined in the [other options](https://github.com/coriumgit/eye-tracker-analyzer/wiki/Eye-Movements-Analysis-Dialogue#other-options). Consists of the following:
+    * blink_delta (variable) - The defined blink delta [ms].
+    * blink_detection (string) - The selected blink detection algorithm. Can be either 'Eye Tracker', 'Pupil-based', or 'Eye-tracker_and_pupil-based'.

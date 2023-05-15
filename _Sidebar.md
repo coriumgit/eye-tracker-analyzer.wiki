@@ -1,6 +1,7 @@
 [[Overview]]
 - [[Workflow]]
   - [[ETA files]]
+  - [[Output]]
 - [[GUI panes]]
   - [[Analysis pane]]
     - [[Input/output panel]]
